@@ -1,0 +1,62 @@
+[
+  {
+    "mac_address": "A1:B2:C3:D4:E5:01",
+    "hostname": "LUMINA-ARCH-01",
+    "user_email": "ana@lumina-arch.com",
+    "company_domain": "lumina-arch.com",
+    "product": "SketchUp Pro",
+    "version": "2023",
+    "license_status": "unlicensed",
+    "last_seen_at": "2026-10-15T09:00:00Z"
+  },
+  {
+    "mac_address": "a1-b2-c3-d4-e5-01",
+    "hostname": "lumina-arch-01",
+    "user_email": "ana@lumina-arch.com",
+    "company_domain": "www.lumina-arch.com",
+    "product": "SketchUp Pro",
+    "version": "2024",
+    "license_status": "cracked",
+    "last_seen_at": "2026-11-28T13:30:00Z"
+  },
+  {
+    "mac_address": "A1:B2:C3:D4:E5:01",
+    "hostname": "LUMINA-ARCH-01",
+    "user_email": "ana@lumina-arch.com",
+    "company_domain": "lumina-arch.com",
+    "product": "SketchUp Pro",
+    "version": "2024",
+    "license_status": "cracked",
+    "last_seen_at": "2026-11-28T13:30:00Z"
+  },
+  {
+    "mac_address": "A1:B2:C3:D4:E5:02",
+    "hostname": "LUMINA-ARCH-02",
+    "user_email": "tomas@lumina-arch.com",
+    "company_domain": "lumina-arch.com",
+    "product": "SketchUp Pro",
+    "version": "2024",
+    "license_status": "unlicensed",
+    "last_seen_at": "2026-12-01T10:00:00Z"
+  },
+  {
+    "mac_address": "A1:B2:C3:D4:E5:03",
+    "hostname": "LUMINA-ARCH-03",
+    "user_email": "it@lumina-arch.com",
+    "company_domain": "lumina-arch.com",
+    "product": "SketchUp Pro",
+    "version": "2025",
+    "license_status": "licensed",
+    "last_seen_at": "2026-12-02T11:00:00Z"
+  },
+  {
+    "mac_address": "B1:C2:D3:E4:F5:01",
+    "hostname": "freelance-pc",
+    "user_email": "clara.cad@gmail.com",
+    "company_domain": "",
+    "product": "AutoCAD",
+    "version": "2024",
+    "license_status": "unlicensed",
+    "last_seen_at": "2026-11-20T16:45:00Z"
+  }
+]
