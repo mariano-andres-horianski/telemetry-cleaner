@@ -1,5 +1,7 @@
 # Telemetry Deduplication & Case Qualifier
 
+[![CI](https://github.com/mariano-andres-horianski/telemetry-cleaner/actions/workflows/ci.yml/badge.svg)](https://github.com/mariano-andres-horianski/telemetry-cleaner/actions/workflows/ci.yml)
+
 A Python + SQLite CLI pipeline that transforms noisy software install-base telemetry (`CSV`, `JSON`, `JSONL`) into deduplicated, account-level compliance and outreach cases split into explicit qualification buckets.
 
 ## Why This Exists

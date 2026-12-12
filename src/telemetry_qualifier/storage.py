@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import json
 import sqlite3
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Self
 
 from telemetry_qualifier.models import PipelineResult
 
@@ -223,10 +223,10 @@ class TelemetryDatabase:
         """Close the underlying SQLite connection."""
         self.conn.close()
 
-    def __enter__(self) -> TelemetryDatabase:
+    def __enter__(self) -> Self:
         return self
 
-    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+    def __exit__(self, exc_type: object, exc: object, tb: object) -> None:
         self.close()
 
     def init_schema(self) -> None:
@@ -237,7 +237,7 @@ class TelemetryDatabase:
     def save_run(self, result: PipelineResult) -> None:
         """Persist a full PipelineResult atomically inside a transaction."""
         summary = result.audit_summary
-        created_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        created_at = datetime.now(UTC).isoformat().replace("+00:00", "Z")
 
         with self.conn:
             self.conn.execute(

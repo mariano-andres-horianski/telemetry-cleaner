@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import timezone
+from datetime import UTC
 
 import pytest
 
@@ -81,7 +81,7 @@ def test_normalize_timestamp_handles_z_naive_and_offsets() -> None:
     dt_z, err_z = normalize_timestamp("2026-12-01T10:30:00Z")
     assert err_z is None
     assert dt_z is not None
-    assert dt_z.tzinfo == timezone.utc
+    assert dt_z.tzinfo == UTC
 
     dt_naive, err_naive = normalize_timestamp("2026-12-01 10:30:00")
     assert err_naive is None

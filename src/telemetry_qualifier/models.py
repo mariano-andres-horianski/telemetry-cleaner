@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 
-class Bucket(str, Enum):
+class Bucket(StrEnum):
     """Qualification bucket assigned to accounts or filtered rows."""
 
     QUALIFIED = "QUALIFIED"
@@ -16,7 +16,7 @@ class Bucket(str, Enum):
     FILTERED_OUT = "FILTERED_OUT"
 
 
-class ReasonCode(str, Enum):
+class ReasonCode(StrEnum):
     """Explicit reason codes explaining review routing or row filtering."""
 
     # Human review reasons

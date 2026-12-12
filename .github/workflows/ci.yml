@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Lint & Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python ${{ matrix.python-version }}
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: uv sync --frozen --python ${{ matrix.python-version }}
+
+      - name: Lint with ruff
+        run: uv run ruff check src tests
+
+      - name: Run pytest
+        run: uv run pytest -v
+
+  smoke-test:
+    name: CLI Smoke Test
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.13
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: uv sync --frozen --python 3.13
+
+      - name: Run CLI on sample CSV and JSON
+        run: |
+          uv run telemetry-qualifier run --input data/sample_telemetry.csv --output-dir output --db output/telemetry.db --as-of 2026-12-12
+          uv run telemetry-qualifier run --input data/sample_telemetry.json --output-dir output_json --db output_json/telemetry.db --as-of 2026-12-12
+
+      - name: Write SQLite audit summary to job summary
+        run: |
+          {
+            echo "### Sample Telemetry Audit Summary"
+            echo ""
+            echo '```text'
+            uv run telemetry-qualifier audit --db output/telemetry.db
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload sample outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: sample-telemetry-outputs
+          path: output/
+          retention-days: 7

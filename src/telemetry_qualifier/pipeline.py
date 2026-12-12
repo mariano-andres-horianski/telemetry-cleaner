@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import uuid
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from telemetry_qualifier.models import (
     AccountCase,
@@ -21,15 +21,15 @@ from telemetry_qualifier.normalizer import PERSONAL_EMAIL_DOMAINS, normalize_row
 
 
 def _utc_now() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def _normalize_as_of(as_of: datetime | None) -> datetime:
     if as_of is None:
         return _utc_now()
     if as_of.tzinfo is None:
-        return as_of.replace(tzinfo=timezone.utc)
-    return as_of.astimezone(timezone.utc)
+        return as_of.replace(tzinfo=UTC)
+    return as_of.astimezone(UTC)
 
 
 def _build_evidence_summary(
@@ -95,7 +95,7 @@ class TelemetryPipeline:
         """Execute normalization, deduplication, license resolution, and qualification."""
         effective_run_id = (
             run_id
-            or f"run-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:6]}"
+            or f"run-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:6]}"
         )
         raw_by_id = {row.raw_row_id: row for row in rows}
         filtered_records: list[FilteredRecord] = []
@@ -156,7 +156,7 @@ class TelemetryPipeline:
             host_product_groups[(ev.host_key, ev.product.lower())].append(ev)
 
         unlicensed_events: list[NormalizedEvent] = []
-        for (_, _), group in host_product_groups.items():
+        for group in host_product_groups.values():
             valid_group = [ev for ev in group if ev.license_category == "valid"]
             unlicensed_group = [ev for ev in group if ev.license_category == "unlicensed"]
 

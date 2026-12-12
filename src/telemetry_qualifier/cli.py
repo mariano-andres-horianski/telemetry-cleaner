@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import argparse
 import sys
-from datetime import datetime, timezone
+from collections.abc import Sequence
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Sequence
 
 from telemetry_qualifier.exporter import export_outputs, format_audit_summary
 from telemetry_qualifier.ingestion import load_telemetry_files
@@ -16,14 +16,14 @@ from telemetry_qualifier.storage import TelemetryDatabase
 
 def _parse_as_of_date(raw: str | None) -> datetime:
     if raw is None:
-        return datetime.now(timezone.utc)
+        return datetime.now(UTC)
     try:
         parsed = datetime.strptime(raw.strip(), "%Y-%m-%d")
     except ValueError as exc:
         raise argparse.ArgumentTypeError(
             f"Invalid --as-of date '{raw}'; expected YYYY-MM-DD"
         ) from exc
-    return parsed.replace(tzinfo=timezone.utc)
+    return parsed.replace(tzinfo=UTC)
 
 
 def build_parser() -> argparse.ArgumentParser:

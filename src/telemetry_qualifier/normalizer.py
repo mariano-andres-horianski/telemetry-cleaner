@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from telemetry_qualifier.models import NormalizedEvent, RawTelemetryRow
 
@@ -90,8 +90,7 @@ def normalize_domain(raw: str) -> str:
             break
 
     cleaned = cleaned.split("/", 1)[0].split("?", 1)[0].split("#", 1)[0].strip()
-    if cleaned.startswith("www."):
-        cleaned = cleaned[4:]
+    cleaned = cleaned.removeprefix("www.")
 
     if not _DOMAIN_RE.match(cleaned):
         return ""
@@ -125,9 +124,9 @@ def normalize_timestamp(raw: str) -> tuple[datetime | None, str | None]:
         return None, f"Invalid timestamp: {raw!r}"
 
     if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
+        dt = dt.replace(tzinfo=UTC)
     else:
-        dt = dt.astimezone(timezone.utc)
+        dt = dt.astimezone(UTC)
     return dt, None
 
 

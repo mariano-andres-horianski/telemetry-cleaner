@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -13,7 +13,7 @@ from telemetry_qualifier.pipeline import TelemetryPipeline
 @pytest.fixture
 def as_of_utc() -> datetime:
     """Fixed reference timestamp matching the sample dataset."""
-    return datetime(2026, 12, 12, 0, 0, tzinfo=timezone.utc)
+    return datetime(2026, 12, 12, 0, 0, tzinfo=UTC)
 
 
 @pytest.fixture

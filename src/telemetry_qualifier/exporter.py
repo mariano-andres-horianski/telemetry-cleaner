@@ -7,7 +7,12 @@ import json
 from pathlib import Path
 from typing import Any
 
-from telemetry_qualifier.models import AccountCase, AuditSummary, FilteredRecord, PipelineResult
+from telemetry_qualifier.models import (
+    AccountCase,
+    AuditSummary,
+    FilteredRecord,
+    PipelineResult,
+)
 
 _CASE_CSV_FIELDS = (
     "case_id",

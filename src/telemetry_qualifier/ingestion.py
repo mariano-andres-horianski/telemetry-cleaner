@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import csv
 import json
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 from telemetry_qualifier.models import RawTelemetryRow
 
@@ -54,16 +55,16 @@ def _read_json_records(path: Path) -> list[tuple[int, dict[str, str]]]:
         if items is None:
             items = payload.get("events")
         if not isinstance(items, list):
-            raise ValueError(
+            raise TypeError(
                 f"JSON object in {path} must contain a 'records' or 'events' list"
             )
     else:
-        raise ValueError(f"Unsupported JSON root type in {path}: {type(payload).__name__}")
+        raise TypeError(f"Unsupported JSON root type in {path}: {type(payload).__name__}")
 
     records: list[tuple[int, dict[str, str]]] = []
     for idx, item in enumerate(items, start=1):
         if not isinstance(item, dict):
-            raise ValueError(f"Record #{idx} in {path} is not a JSON object")
+            raise TypeError(f"Record #{idx} in {path} is not a JSON object")
         records.append((idx, _normalize_record_dict(item)))
     return records
 
@@ -77,7 +78,7 @@ def _read_jsonl_records(path: Path) -> list[tuple[int, dict[str, str]]]:
                 continue
             item = json.loads(stripped)
             if not isinstance(item, dict):
-                raise ValueError(f"Line {line_num} in {path} is not a JSON object")
+                raise TypeError(f"Line {line_num} in {path} is not a JSON object")
             records.append((line_num, _normalize_record_dict(item)))
     return records
 
